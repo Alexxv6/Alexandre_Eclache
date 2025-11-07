@@ -1,456 +1,580 @@
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alexandre Eclache - PGE Neoma</title>
-  <meta name="description" content="Portfolio et CV d'Alexandre Eclache, étudiant à NEOMA Business School." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: '#1E3A8A',
-            secondary: '#F8FAFC',
-            accent: '#06B6D4',
-          },
-          fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
-          },
-          boxShadow: {
-            soft: '0 20px 45px -20px rgba(30, 58, 138, 0.25)',
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tournoi EY Top Eight – NEOMA Business School</title>
+    <meta
+      name="description"
+      content="Participez au tournoi EY Top Eight organisé par NEOMA Business School : sports collectifs, networking et expériences mémorables."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              primary: '#4338CA',
+              secondary: '#0EA5E9',
+              midnight: '#0B1120',
+              light: '#F8FAFC',
+              "primary-dark": '#3730A3',
+            },
+            boxShadow: {
+              card: '0 25px 50px -12px rgba(67, 56, 202, 0.18)',
+            },
+            backgroundImage: {
+              mesh: 'radial-gradient(circle at 15% 15%, rgba(67,56,202,0.18) 0, transparent 35%), radial-gradient(circle at 80% 0%, rgba(14,165,233,0.35) 0, transparent 45%), radial-gradient(circle at 50% 75%, rgba(59,130,246,0.32) 0, transparent 55%)',
+            },
           },
         },
-      },
-    };
-  </script>
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-    .fade-up {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .fade-up.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
-</head>
-<body class="bg-secondary text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-  <header class="fixed top-0 z-50 w-full bg-white/80 shadow backdrop-blur dark:bg-slate-900/80">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-      <a href="#accueil" class="text-lg font-semibold text-primary transition hover:text-accent">Alexandre Eclache</a>
-      <button id="nav-toggle" class="inline-flex items-center rounded-md p-2 text-primary transition hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent md:hidden" aria-label="Ouvrir le menu">
-        <svg id="nav-icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg id="nav-icon-close" xmlns="http://www.w3.org/2000/svg" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-      <div id="nav-links" class="hidden flex-col space-y-3 text-sm md:flex md:flex-row md:flex-nowrap md:items-center md:gap-6 md:space-y-0 md:[&>*]:whitespace-nowrap">
-        <a href="#accueil" class="nav-link">Accueil</a>
-        <a href="#formation" class="nav-link">Formation</a>
-        <a href="#experiences" class="nav-link">Expériences</a>
-        <a href="#competences" class="nav-link">Compétences</a>
-        <a href="#vie-associative" class="nav-link">Vie associative</a>
-        <a href="#centres-interet" class="nav-link">Centres d’intérêt</a>
-        <a href="#contact" class="nav-link">Contact</a>
-        <button id="dark-toggle" class="rounded-full bg-primary px-4 py-1 text-sm font-medium text-white transition hover:bg-accent focus:outline-none focus:ring-2 focus:ring-accent">Mode sombre</button>
-      </div>
-    </nav>
-    <div id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-4 py-4 shadow md:hidden dark:border-slate-800 dark:bg-slate-900">
-      <div class="flex flex-col space-y-3">
-        <a href="#accueil" class="nav-link">Accueil</a>
-        <a href="#apropos" class="nav-link">À propos</a>
-        <a href="#formation" class="nav-link">Formation</a>
-        <a href="#experiences" class="nav-link">Expériences</a>
-        <a href="#competences" class="nav-link">Compétences</a>
-        <a href="#vie-associative" class="nav-link">Vie associative</a>
-        <a href="#centres-interet" class="nav-link">Centres d’intérêt</a>
-        <a href="#contact" class="nav-link">Contact</a>
-        <button id="dark-toggle-mobile" class="rounded-full bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-accent focus:outline-none focus:ring-2 focus:ring-accent">Mode sombre</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="mx-auto mt-24 max-w-6xl px-4 pb-16">
-    <section id="accueil" class="mb-20 grid gap-10 lg:grid-cols-2 lg:items-center">
-      <div class="fade-up space-y-6">
-        <p class="inline-block rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">Bienvenue sur mon portfolio</p>
-        <div class="inline-flex flex-col rounded-3xl bg-primary px-8 py-6 text-white shadow-soft">
-          <h1 class="text-4xl font-bold leading-tight sm:text-5xl">Alexandre Eclache</h1>
-          <p class="mt-2 text-lg font-semibold text-white sm:text-xl">Neoma Business School - Campus de Rouen</p>
-        </div>
-        <p class="max-w-xl text-lg text-slate-600 dark:text-slate-300">Étudiant curieux et investi, passionné de sport, je cherche à apprendre, comprendre et m’impliquer dans des projets à impact.</p>
-        <div class="flex flex-wrap gap-4">
-          <a href="assets/CV Eclache Alexandre -CPGE ECG.jpg" class="inline-flex items-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-accent" target="_blank" rel="noopener">
-            📄 Télécharger mon CV (PDF)
-          </a>
-          <a href="#contact" class="inline-flex items-center rounded-full border border-primary px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white dark:border-slate-600 dark:text-slate-100 dark:hover:bg-accent dark:hover:text-slate-900">
-            📧 Me contacter
+      };
+    </script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      .fade-up {
+        opacity: 0;
+        transform: translateY(26px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+      .fade-up.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .backdrop-glass {
+        backdrop-filter: blur(14px);
+      }
+    </style>
+  </head>
+  <body class="bg-light text-midnight">
+    <div class="fixed inset-0 -z-10 bg-mesh"></div>
+    <header class="fixed top-0 z-50 w-full">
+      <nav
+        class="mx-auto flex max-w-6xl items-center justify-between gap-6 rounded-full border border-white/20 bg-white/80 px-6 py-4 shadow-lg backdrop-glass transition-all duration-300 dark:border-white/10 dark:bg-midnight/80"
+        id="navbar"
+      >
+        <a href="#hero" class="flex items-center gap-2 text-lg font-semibold text-primary">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">TE</span>
+          <span>Tournoi EY Top Eight</span>
+        </a>
+        <button
+          id="nav-toggle"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-primary/20 text-primary transition hover:border-primary hover:bg-primary hover:text-white focus:outline-none md:hidden"
+          aria-label="Ouvrir le menu"
+        >
+          <svg id="nav-icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 7h14M5 12h14M5 17h14" />
+          </svg>
+          <svg id="nav-icon-close" xmlns="http://www.w3.org/2000/svg" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div id="nav-links" class="hidden flex-col items-center gap-6 text-sm font-medium md:flex md:flex-row">
+          <a href="#programme" class="nav-link">Programme</a>
+          <a href="#sports" class="nav-link">Sports</a>
+          <a href="#inscriptions" class="nav-link">Inscriptions</a>
+          <a href="#partenaires" class="nav-link">Partenaires</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a
+            href="https://collecte.io/tournoi-ey-top-eight"
+            class="hidden rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white shadow-lg transition hover:bg-primary-dark md:inline-flex"
+            target="_blank"
+            rel="noopener"
+          >
+            Accéder à la billetterie en ligne
           </a>
         </div>
-      </div>
-      <div class="fade-up flex items-center justify-center lg:justify-center">
-        <div class="flex w-full max-w-md items-center justify-center">
-          <img src="assets/avatar-transparent.png" alt="Portrait d'Alexandre Eclache" class="w-full max-w-sm object-contain" />
+      </nav>
+      <div id="mobile-menu" class="mx-auto mt-4 hidden max-w-6xl rounded-3xl border border-white/30 bg-white/90 p-6 text-sm shadow-lg backdrop-glass md:hidden">
+        <div class="flex flex-col items-start gap-4">
+          <a href="#programme" class="nav-link">Programme</a>
+          <a href="#sports" class="nav-link">Sports</a>
+          <a href="#inscriptions" class="nav-link">Inscriptions</a>
+          <a href="#partenaires" class="nav-link">Partenaires</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a
+            href="https://collecte.io/tournoi-ey-top-eight"
+            class="inline-flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-primary-dark"
+            target="_blank"
+            rel="noopener"
+          >
+            Accéder à la billetterie en ligne
+          </a>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section id="formation" class="mb-20">
-      <div class="fade-up rounded-3xl bg-white p-10 shadow-soft dark:bg-slate-900">
-        <h3 class="mb-8 text-3xl font-semibold text-primary dark:text-white">Formation</h3>
-        <div id="formation-list" class="space-y-6"></div>
-      </div>
-    </section>
-
-    <section id="experiences" class="mb-20">
-      <div class="fade-up rounded-3xl bg-white p-10 shadow-soft dark:bg-slate-900">
-        <h3 class="mb-8 text-3xl font-semibold text-primary dark:text-white">Expériences professionnelles</h3>
-        <div id="experience-list" class="grid gap-6 lg:grid-cols-2"></div>
-      </div>
-    </section>
-
-    <section id="competences" class="mb-20">
-      <div class="fade-up rounded-3xl bg-white p-10 shadow-soft dark:bg-slate-900">
-        <h3 class="mb-8 text-3xl font-semibold text-primary dark:text-white">Compétences</h3>
-        <div id="skills-grid" class="grid gap-8 md:grid-cols-2"></div>
-      </div>
-    </section>
-
-    <section id="vie-associative" class="mb-20">
-      <div class="fade-up rounded-3xl bg-white p-10 shadow-soft dark:bg-slate-900">
-        <h3 class="mb-6 text-3xl font-semibold text-primary dark:text-white">Vie associative</h3>
-        <ul id="associative-list" class="grid gap-4 md:grid-cols-2"></ul>
-      </div>
-    </section>
-
-    <section id="centres-interet" class="mb-20">
-      <div class="fade-up rounded-3xl bg-white p-10 shadow-soft dark:bg-slate-900">
-        <h3 class="mb-6 text-3xl font-semibold text-primary dark:text-white">Centres d’intérêt</h3>
-        <ul id="interest-list" class="grid gap-4 md:grid-cols-2"></ul>
-      </div>
-    </section>
-
-    <section id="contact" class="mb-20">
-      <div class="fade-up rounded-3xl bg-white p-10 shadow-soft dark:bg-slate-900">
-        <h3 class="mb-6 text-3xl font-semibold text-primary dark:text-white">Contact</h3>
-        <div class="space-y-4 text-slate-600 dark:text-slate-300">
-          <p><span class="font-semibold text-primary dark:text-white">📧 Email :</span> <a href="mailto:alexandre.eclache.25@neoma-bs.com" class="text-accent transition hover:underline">alexandre.eclache.25@neoma-bs.com</a></p>
-          <p><span class="font-semibold text-primary dark:text-white">📞 Téléphone :</span> <a href="tel:+33766603866" class="text-accent transition hover:underline">+33 7 66 60 38 66</a></p>
-          <p><span class="font-semibold text-primary dark:text-white">📍 Localisation :</span> Rouen et Albi, France</p>
+    <main class="mx-auto mt-40 max-w-6xl space-y-28 px-6 pb-24">
+      <section id="hero" class="grid items-center gap-12 lg:grid-cols-[1.2fr,1fr]">
+        <div class="fade-up space-y-6">
+          <span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            <span class="h-2 w-2 rounded-full bg-secondary"></span>
+            30e Édition – 24 au 26 mai 2024
+          </span>
+          <h1 class="text-4xl font-extrabold leading-tight text-midnight sm:text-5xl lg:text-6xl">
+            Le rendez-vous sportif et festif des grandes écoles en Normandie
+          </h1>
+          <p class="max-w-xl text-lg text-slate-600">
+            Trois jours de compétition, de rencontres et de fête sur le campus de NEOMA Rouen. Volleyball, basket, rugby, soirées thématiques… Le tournoi EY Top Eight fédère plus de 1 000 étudiants et partenaires chaque année.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="https://collecte.io/tournoi-ey-top-eight"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-primary-dark"
+              target="_blank"
+              rel="noopener"
+            >
+              <span>Accéder à la billetterie en ligne</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a
+              href="#programme"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-midnight/10 bg-white px-6 py-3 text-sm font-semibold text-midnight transition hover:border-primary hover:text-primary"
+            >
+              Découvrir le programme
+            </a>
+          </div>
+          <dl class="grid gap-4 sm:grid-cols-3">
+            <div class="rounded-3xl border border-white/60 bg-white/80 p-5 text-center shadow-card backdrop-glass">
+              <dt class="text-sm text-slate-500">Participants attendus</dt>
+              <dd class="text-2xl font-bold text-primary">1000+</dd>
+            </div>
+            <div class="rounded-3xl border border-white/60 bg-white/80 p-5 text-center shadow-card backdrop-glass">
+              <dt class="text-sm text-slate-500">Écoles représentées</dt>
+              <dd class="text-2xl font-bold text-primary">24</dd>
+            </div>
+            <div class="rounded-3xl border border-white/60 bg-white/80 p-5 text-center shadow-card backdrop-glass">
+              <dt class="text-sm text-slate-500">Sports & animations</dt>
+              <dd class="text-2xl font-bold text-primary">10+</dd>
+            </div>
+          </dl>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-    © <span id="year"></span> Alexandre Eclache. Tous droits réservés.
-  </footer>
-
-  <script>
-    // Données structurées pour une modification facile
-    // <!-- Modifier mes formations ici -->
-    const formations = [
-      {
-        periode: '2025 - aujourd\'hui',
-        titre: 'Programme Grande École',
-        lieu: 'NEOMA Business School, Rouen',
-        details: [
-          'Focus : management, marketing, finance, communication.',
-          'Vie associative riche (tromboniste dans la fanfare, membre organisateur du tournoi EY Top Eight).',
-        ],
-      },
-      {
-        periode: '2023 - 2025',
-        titre: 'Classes préparatoires ECG',
-        lieu: 'Lycée post-bac Saliège, Toulouse',
-        details: [
-          'Option : Économie, sociologie et mathématiques appliquées.',
-          'Finaliste du concours d’éloquence de première année.',
-        ],
-      },
-      {
-        periode: '2023',
-        titre: 'Baccalauréat, mention assez bien',
-        lieu: 'Lycée Louis Rascol, Albi',
-        details: [
-          'Co-création d’une Maison des Lycéens et gestion d’une équipe de 10 étudiants.',
-        ],
-      },
-    ];
-
-    // <!-- Modifier mes expériences ici -->
-    const experiences = [
-      {
-        poste: 'Serveur',
-        entreprise: 'Restaurant Les Arcades, Albi',
-        periode: 'Été 2025 (1 mois), Été 2023 (3 mois), Été 2022 (4 mois), Week-ends ponctuels',
-        missions: [
-          'Accueil et service client.',
-          'Gestion des priorités et des imprévus en période d’affluence.',
-          'Maintien d’une attitude professionnelle et positive face au stress.',
-        ],
-      },
-      {
-        poste: 'Assistant cuisine et service',
-        entreprise: 'Maison Bigand',
-        periode: 'Été 2021 (3 semaines)',
-        missions: [
-          'Mise en pot, étiquetage et préparation de colis.',
-          'Rigueur et bonne humeur dans un environnement de production artisanal.',
-        ],
-      },
-      {
-        poste: 'Stagiaire en marketing',
-        entreprise: 'Phodé (Stage rémunéré)',
-        periode: 'Été 2020 (1 semaine)',
-        missions: [
-          'Étude de création d’un blog pour la stratégie relationnelle.',
-          'Pré-étude pour la mise en place d’exosquelettes pour ouvriers (mission attribuée par le PDG).',
-        ],
-      },
-      {
-        poste: 'Stage d’observation',
-        entreprise: 'Castres Olympique (Top 14)',
-        periode: 'Hiver 2019 (1 semaine)',
-        missions: [
-          'Analyse vidéo, enregistrement d’entraînements, prospection sponsors, soins et coaching.',
-        ],
-      },
-    ];
-
-    // <!-- Modifier mes compétences ici -->
-    const skills = [
-      {
-        categorie: 'Outils maitrisés',
-        items: [
-          'Canva, ChatGPT',
-        ],
-      },
-      {
-        categorie: 'Langues',
-        items: [
-          'Anglais (niveau B2)',
-          'Espagnol (niveau B1)',
-        ],
-      },
-      {
-        categorie: 'Soft Skills',
-        items: [
-          'Curieux et investi',
-          'Esprit d’équipe',
-          'Sens de l’organisation',
-          'Reconnaissant et positif',
-        ],
-      },
-    ];
-
-    // <!-- Modifier ma vie associative ici -->
-    const associativeLife = [
-      'Fanfare NEOMA-BS Rouen – Tromboniste',
-      'Top Eight NEOMA-BS Rouen – Organisation du tournoi EY Top Eight',
-      'BDE en classe prépa – Barman au gala',
-      'Concours d’éloquence de première année de prépa – Finaliste',
-      'Maison des Lycéens, lycée Rascol, Albi– Co-fondateur et responsable d’une équipe de 10 étudiants',
-    ];
-
-    // <!-- Modifier mes centres d'intérêt ici -->
-    const interests = [
-      'Rugby (15 ans de pratique, dont 3 ans au Castres Olympique (Top14), arbitrage de tournois jeunes)',
-      'Œuvre de Jean-Michel Basquiat',
-      'Échecs',
-      'Kitesurf',
-    ];
-
-    const formationList = document.getElementById('formation-list');
-    const experienceList = document.getElementById('experience-list');
-    const skillsGrid = document.getElementById('skills-grid');
-    const associativeList = document.getElementById('associative-list');
-    const interestList = document.getElementById('interest-list');
-    const currentYearEl = document.getElementById('year');
-
-    const renderLists = () => {
-      if (formationList) {
-        formationList.innerHTML = formations
-          .map((item) => `
-            <article class="rounded-2xl border border-slate-100 bg-slate-50 p-6 transition hover:border-accent hover:shadow-soft dark:border-slate-800 dark:bg-slate-950">
-              <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <p class="text-sm font-semibold uppercase tracking-wide text-primary/80 dark:text-accent">${item.periode}</p>
-                <p class="text-sm text-slate-500 dark:text-slate-400">${item.lieu}</p>
-              </div>
-              <h4 class="mt-3 text-xl font-semibold text-primary dark:text-white">${item.titre}</h4>
-              ${item.details.length > 0 ? `<ul class="mt-3 space-y-2 text-slate-600 dark:text-slate-300">${item.details.map((detail) => `<li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-accent"></span><span>${detail}</span></li>`).join('')}</ul>` : ''}
-            </article>
-          `)
-          .join('');
-      }
-
-      if (experienceList) {
-        experienceList.innerHTML = experiences
-          .map((item) => `
-            <article class="rounded-2xl border border-slate-100 bg-slate-50 p-6 transition hover:border-accent hover:shadow-soft dark:border-slate-800 dark:bg-slate-950">
-              <div class="flex flex-col gap-2">
-                <p class="text-sm font-semibold uppercase tracking-wide text-primary/80 dark:text-accent">${item.periode}</p>
-                <h4 class="text-xl font-semibold text-primary dark:text-white">${item.poste}</h4>
-                <p class="text-sm font-medium text-slate-500 dark:text-slate-300">${item.entreprise}</p>
-                <ul class="mt-3 space-y-2 text-slate-600 dark:text-slate-300">
-                  ${item.missions.map((mission) => `<li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-primary/70 dark:bg-accent"></span><span>${mission}</span></li>`).join('')}
-                </ul>
-              </div>
-            </article>
-          `)
-          .join('');
-      }
-
-      if (skillsGrid) {
-        skillsGrid.innerHTML = skills
-          .map((group) => `
-            <article class="rounded-2xl border border-slate-100 bg-slate-50 p-6 transition hover:border-accent hover:shadow-soft dark:border-slate-800 dark:bg-slate-950">
-              <h4 class="text-lg font-semibold text-primary dark:text-white">${group.categorie}</h4>
-              <ul class="mt-3 space-y-2 text-slate-600 dark:text-slate-300">
-                ${group.items.map((skill) => `<li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-accent"></span><span>${skill}</span></li>`).join('')}
+        <div class="fade-up">
+          <div class="relative flex items-center justify-center">
+            <div class="absolute inset-0 -rotate-3 rounded-3xl bg-gradient-to-br from-primary to-secondary opacity-70 blur-2xl"></div>
+            <div class="relative rounded-[2.5rem] border border-white/40 bg-white/90 p-8 shadow-2xl backdrop-glass">
+              <h2 class="text-2xl font-semibold text-primary">Expérience immersive</h2>
+              <p class="mt-4 text-slate-600">
+                Compétitions de haut niveau, village partenaires, concerts, DJ sets et animations originales rythmeront chaque journée. Rejoignez-nous pour vivre une édition inoubliable du Top Eight.
+              </p>
+              <ul class="mt-6 space-y-3 text-sm text-slate-500">
+                <li class="flex items-center gap-3">
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">⚽</span>
+                  Tournois multi-sports sur 3 jours
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">🎉</span>
+                  Soirées et afterworks thématisés
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">🤝</span>
+                  Networking avec nos partenaires premium
+                </li>
               </ul>
-            </article>
-          `)
-          .join('');
-      }
+            </div>
+          </div>
+        </div>
+      </section>
 
-      if (associativeList) {
-        associativeList.innerHTML = associativeLife
-          .map((item) => `
-            <li class="rounded-2xl border border-slate-100 bg-slate-50 p-5 text-slate-600 transition hover:border-accent hover:shadow-soft dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">${item}</li>
-          `)
-          .join('');
-      }
+      <section id="programme" class="space-y-12">
+        <div class="fade-up space-y-4 text-center">
+          <span class="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Programme 2024</span>
+          <h2 class="text-3xl font-bold text-midnight sm:text-4xl">Trois jours intenses sur le campus de Rouen</h2>
+          <p class="mx-auto max-w-3xl text-slate-600">
+            Sport, convivialité et ambiance festive : voici un aperçu du déroulé du tournoi EY Top Eight. Les horaires définitifs seront communiqués aux participants inscrits.
+          </p>
+        </div>
+        <div class="fade-up grid gap-6 md:grid-cols-3">
+          <article class="rounded-3xl border border-white/60 bg-white/85 p-8 shadow-card backdrop-glass">
+            <h3 class="text-xl font-semibold text-primary">Vendredi – Lancement</h3>
+            <p class="mt-3 text-sm text-slate-500">24 mai 2024</p>
+            <ul class="mt-5 space-y-3 text-slate-600">
+              <li>Accueil des délégations et installation au village partenaires.</li>
+              <li>Cérémonie d'ouverture sur le campus.</li>
+              <li>Afterwork networking avec EY et nos sponsors.</li>
+            </ul>
+          </article>
+          <article class="rounded-3xl border border-white/60 bg-white/85 p-8 shadow-card backdrop-glass">
+            <h3 class="text-xl font-semibold text-primary">Samedi – Compétitions</h3>
+            <p class="mt-3 text-sm text-slate-500">25 mai 2024</p>
+            <ul class="mt-5 space-y-3 text-slate-600">
+              <li>Tournois de rugby, basket, volley, handball et e-sport.</li>
+              <li>Animations bien-être, espace food-court et DJ set.</li>
+              <li>Grande soirée à thème organisée par le BDE.</li>
+            </ul>
+          </article>
+          <article class="rounded-3xl border border-white/60 bg-white/85 p-8 shadow-card backdrop-glass">
+            <h3 class="text-xl font-semibold text-primary">Dimanche – Finales</h3>
+            <p class="mt-3 text-sm text-slate-500">26 mai 2024</p>
+            <ul class="mt-5 space-y-3 text-slate-600">
+              <li>Phases finales et remise des trophées.</li>
+              <li>Brunch partenaires & étudiants.</li>
+              <li>Cérémonie de clôture et annonces de l'édition 2025.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
 
-      if (interestList) {
-        interestList.innerHTML = interests
-          .map((item) => `
-            <li class="rounded-2xl border border-slate-100 bg-slate-50 p-5 text-slate-600 transition hover:border-accent hover:shadow-soft dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">${item}</li>
-          `)
-          .join('');
-      }
+      <section id="sports" class="space-y-12">
+        <div class="fade-up space-y-4 text-center">
+          <span class="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Sports & animations</span>
+          <h2 class="text-3xl font-bold text-midnight sm:text-4xl">Des disciplines pour toutes les délégations</h2>
+          <p class="mx-auto max-w-3xl text-slate-600">
+            Composez votre équipe autour de sports incontournables et d'activités originales. Chaque discipline est encadrée par des arbitres et des bénévoles formés par NEOMA.
+          </p>
+        </div>
+        <div class="fade-up grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-3xl border border-white/60 bg-white/85 p-6 shadow-card backdrop-glass">
+            <h3 class="text-lg font-semibold text-primary">Sports collectifs</h3>
+            <p class="mt-3 text-sm text-slate-500">Format championnat + phases finales</p>
+            <ul class="mt-4 space-y-2 text-slate-600">
+              <li>Rugby à 7 & rugby féminin</li>
+              <li>Basket 5x5</li>
+              <li>Volley mixte</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl border border-white/60 bg-white/85 p-6 shadow-card backdrop-glass">
+            <h3 class="text-lg font-semibold text-primary">Sports urbains & raquettes</h3>
+            <p class="mt-3 text-sm text-slate-500">Tournois rapides</p>
+            <ul class="mt-4 space-y-2 text-slate-600">
+              <li>Futsal</li>
+              <li>Handball</li>
+              <li>Tennis & padel</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl border border-white/60 bg-white/85 p-6 shadow-card backdrop-glass">
+            <h3 class="text-lg font-semibold text-primary">E-sport & animations</h3>
+            <p class="mt-3 text-sm text-slate-500">Une expérience inclusive</p>
+            <ul class="mt-4 space-y-2 text-slate-600">
+              <li>Tournois de jeux vidéo</li>
+              <li>Course d'obstacles & défis surprises</li>
+              <li>Stands bien-être et récupération</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-      if (currentYearEl) {
-        currentYearEl.textContent = new Date().getFullYear();
-      }
-    };
+      <section id="inscriptions" class="grid items-center gap-12 rounded-[3rem] border border-white/40 bg-white/90 p-10 shadow-card backdrop-glass lg:grid-cols-2">
+        <div class="fade-up space-y-4">
+          <span class="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Inscriptions</span>
+          <h2 class="text-3xl font-bold text-midnight sm:text-4xl">Réservez vos places en ligne en quelques clics</h2>
+          <p class="text-slate-600">
+            Que vous soyez une école participante, un partenaire ou un supporter, nous avons conçu une billetterie fluide hébergée sur Lydia afin de sécuriser vos paiements et simplifier votre arrivée sur site.
+          </p>
+          <ul class="space-y-3 text-slate-600">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 h-2 w-2 rounded-full bg-primary"></span>
+              Packs délégations avec hébergement, transports locaux et accès aux soirées.
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 h-2 w-2 rounded-full bg-primary"></span>
+              Formules partenaires pour renforcer votre visibilité durant l'événement.
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 h-2 w-2 rounded-full bg-primary"></span>
+              Tarifs supporters à la journée ou pour l'intégralité du week-end.
+            </li>
+          </ul>
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="https://collecte.io/tournoi-ey-top-eight"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-primary-dark"
+              target="_blank"
+              rel="noopener"
+            >
+              Accéder à la billetterie en ligne
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a
+              href="mailto:tournament@topeight.fr"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-midnight/10 bg-white px-6 py-3 text-sm font-semibold text-midnight transition hover:border-primary hover:text-primary"
+            >
+              Nous contacter pour une offre sur mesure
+            </a>
+          </div>
+        </div>
+        <div class="fade-up space-y-6">
+          <div class="rounded-3xl border border-primary/10 bg-primary/10 p-6 text-primary">
+            <h3 class="text-lg font-semibold">Dates limites</h3>
+            <p class="mt-2 text-sm text-primary/80">Clôture des inscriptions délégations : 30 avril 2024</p>
+            <p class="text-sm text-primary/80">Billetterie supporters accessible jusqu'au 20 mai 2024</p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-3xl border border-white/60 bg-white/90 p-5 shadow-card backdrop-glass">
+              <p class="text-sm text-slate-500">Pack délégation dès</p>
+              <p class="text-2xl font-bold text-primary">189 €</p>
+            </div>
+            <div class="rounded-3xl border border-white/60 bg-white/90 p-5 shadow-card backdrop-glass">
+              <p class="text-sm text-slate-500">Pass supporter week-end</p>
+              <p class="text-2xl font-bold text-primary">39 €</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500">
+            Paiements sécurisés, suivi en temps réel et confirmation instantanée. Recevez votre convocation officielle par email dès validation.
+          </p>
+        </div>
+      </section>
 
-    renderLists();
+      <section id="partenaires" class="space-y-12">
+        <div class="fade-up space-y-4 text-center">
+          <span class="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Partenaires & mécènes</span>
+          <h2 class="text-3xl font-bold text-midnight sm:text-4xl">Ils nous font confiance</h2>
+          <p class="mx-auto max-w-3xl text-slate-600">
+            EY renouvelle son engagement comme partenaire titre. Nos partenaires institutionnels et entreprises contribuent à faire du Top Eight un rendez-vous d'excellence alliant sport, innovation et impact positif.
+          </p>
+        </div>
+        <div class="fade-up grid gap-6 md:grid-cols-3">
+          <article class="rounded-3xl border border-white/50 bg-white/90 p-6 shadow-card backdrop-glass">
+            <h3 class="text-lg font-semibold text-primary">Visibilité renforcée</h3>
+            <p class="mt-3 text-slate-600">
+              Présence sur le village partenaires, habillage des installations sportives et prises de parole lors des cérémonies officielles.
+            </p>
+          </article>
+          <article class="rounded-3xl border border-white/50 bg-white/90 p-6 shadow-card backdrop-glass">
+            <h3 class="text-lg font-semibold text-primary">Activation sur mesure</h3>
+            <p class="mt-3 text-slate-600">
+              Ateliers, conférences, démonstrations produits : créez un contact direct avec plus de 1 000 étudiants venant de toute la France.
+            </p>
+          </article>
+          <article class="rounded-3xl border border-white/50 bg-white/90 p-6 shadow-card backdrop-glass">
+            <h3 class="text-lg font-semibold text-primary">Engagement RSE</h3>
+            <p class="mt-3 text-slate-600">
+              Nous mettons en place des initiatives responsables : tri des déchets, mobilité douce, partenariats locaux pour la restauration.
+            </p>
+          </article>
+        </div>
+        <div class="fade-up rounded-[3rem] border border-white/50 bg-white/90 p-10 text-center shadow-card backdrop-glass">
+          <h3 class="text-2xl font-semibold text-primary">Devenez partenaire officiel</h3>
+          <p class="mt-4 text-slate-600">
+            Nous construisons des offres modulables selon vos objectifs : sponsoring principal, animation sur site, partenariats médias ou support logistique.
+          </p>
+          <a
+            href="mailto:partenaires@topeight.fr"
+            class="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-primary-dark"
+          >
+            Obtenir le dossier partenaires
+          </a>
+        </div>
+      </section>
 
-    // Gestion du menu mobile
-    const navToggle = document.getElementById('nav-toggle');
-    const navLinks = document.getElementById('nav-links');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const navIconOpen = document.getElementById('nav-icon-open');
-    const navIconClose = document.getElementById('nav-icon-close');
+      <section id="temoignages" class="space-y-12">
+        <div class="fade-up space-y-4 text-center">
+          <span class="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Ils en parlent</span>
+          <h2 class="text-3xl font-bold text-midnight sm:text-4xl">Une organisation plébiscitée</h2>
+          <p class="mx-auto max-w-3xl text-slate-600">
+            Le Top Eight, c'est la rencontre entre performance sportive, convivialité et professionnalisme. Voici ce que disent nos participants et partenaires.
+          </p>
+        </div>
+        <div class="fade-up grid gap-6 md:grid-cols-3">
+          <blockquote class="flex h-full flex-col justify-between rounded-3xl border border-white/50 bg-white/90 p-6 shadow-card backdrop-glass">
+            <p class="text-slate-600">
+              « Un accueil irréprochable et une organisation millimétrée. Les équipes EY ont adoré échanger avec les étudiants tout au long du week-end. »
+            </p>
+            <footer class="mt-6 text-sm font-semibold text-primary">EY – Équipe Recrutement Campus</footer>
+          </blockquote>
+          <blockquote class="flex h-full flex-col justify-between rounded-3xl border border-white/50 bg-white/90 p-6 shadow-card backdrop-glass">
+            <p class="text-slate-600">
+              « Les compétitions se déroulent dans une ambiance incroyable. Le Top Eight est devenu un incontournable pour notre association sportive. »
+            </p>
+            <footer class="mt-6 text-sm font-semibold text-primary">Capitaines des délégations 2023</footer>
+          </blockquote>
+          <blockquote class="flex h-full flex-col justify-between rounded-3xl border border-white/50 bg-white/90 p-6 shadow-card backdrop-glass">
+            <p class="text-slate-600">
+              « Nos équipes commerciales ont pu activer un stand expérientiel et générer de nombreux contacts qualifiés. Un investissement gagnant. »
+            </p>
+            <footer class="mt-6 text-sm font-semibold text-primary">Partenaire secteur tech</footer>
+          </blockquote>
+        </div>
+      </section>
 
-    const toggleMobileMenu = () => {
-      mobileMenu.classList.toggle('hidden');
-      navIconOpen.classList.toggle('hidden');
-      navIconClose.classList.toggle('hidden');
-    };
+      <section id="faq" class="space-y-10">
+        <div class="fade-up space-y-4 text-center">
+          <span class="text-xs font-semibold uppercase tracking-[0.3em] text-primary">FAQ</span>
+          <h2 class="text-3xl font-bold text-midnight sm:text-4xl">Questions fréquentes</h2>
+          <p class="mx-auto max-w-3xl text-slate-600">
+            Retrouvez ici les informations essentielles pour préparer votre venue au tournoi EY Top Eight.
+          </p>
+        </div>
+        <div class="fade-up grid gap-6 md:grid-cols-2">
+          <details class="group rounded-3xl border border-white/60 bg-white/85 p-6 shadow-card backdrop-glass">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-lg font-semibold text-primary">
+              Comment se rendre sur le campus ?
+              <span class="ml-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 text-sm text-slate-600">
+              Le campus NEOMA Rouen est accessible en train (gare de Rouen), puis en navette dédiée mise en place pendant tout le week-end. Un parking est également disponible pour les délégations en bus.
+            </p>
+          </details>
+          <details class="group rounded-3xl border border-white/60 bg-white/85 p-6 shadow-card backdrop-glass">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-lg font-semibold text-primary">
+              Que comprend le pack délégation ?
+              <span class="ml-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 text-sm text-slate-600">
+              Hébergement, repas, navettes, accès aux compétitions et aux soirées officielles. Un responsable de délégation vous accompagne avant et pendant l'événement.
+            </p>
+          </details>
+          <details class="group rounded-3xl border border-white/60 bg-white/85 p-6 shadow-card backdrop-glass">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-lg font-semibold text-primary">
+              Les supporters peuvent-ils assister aux finales ?
+              <span class="ml-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 text-sm text-slate-600">
+              Oui, nos billets supporters incluent l'accès aux finales du dimanche ainsi qu'au village partenaires. Les places sont limitées : pensez à réserver rapidement.
+            </p>
+          </details>
+          <details class="group rounded-3xl border border-white/60 bg-white/85 p-6 shadow-card backdrop-glass">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-lg font-semibold text-primary">
+              Puis-je devenir bénévole ?
+              <span class="ml-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 text-sm text-slate-600">
+              Bien sûr ! Envoyez-nous un message avec vos disponibilités à benevoles@topeight.fr. Nous proposons plusieurs missions : accueil, logistique, communication…
+            </p>
+          </details>
+        </div>
+      </section>
 
-    if (navToggle) {
-      navToggle.addEventListener('click', toggleMobileMenu);
-    }
+      <section id="contact" class="space-y-10">
+        <div class="fade-up space-y-4 text-center">
+          <span class="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Contact</span>
+          <h2 class="text-3xl font-bold text-midnight sm:text-4xl">Restons en contact</h2>
+          <p class="mx-auto max-w-3xl text-slate-600">
+            Une question supplémentaire ? Notre équipe se tient à votre disposition pour préparer au mieux votre venue ou votre partenariat.
+          </p>
+        </div>
+        <div class="fade-up grid gap-6 md:grid-cols-3">
+          <div class="rounded-3xl border border-white/60 bg-white/85 p-6 text-center shadow-card backdrop-glass">
+            <p class="text-sm text-slate-500">Email général</p>
+            <a href="mailto:contact@topeight.fr" class="mt-2 block text-lg font-semibold text-primary">contact@topeight.fr</a>
+          </div>
+          <div class="rounded-3xl border border-white/60 bg-white/85 p-6 text-center shadow-card backdrop-glass">
+            <p class="text-sm text-slate-500">Relations partenaires</p>
+            <a href="mailto:partenaires@topeight.fr" class="mt-2 block text-lg font-semibold text-primary">partenaires@topeight.fr</a>
+          </div>
+          <div class="rounded-3xl border border-white/60 bg-white/85 p-6 text-center shadow-card backdrop-glass">
+            <p class="text-sm text-slate-500">Logistique délégations</p>
+            <a href="mailto:tournament@topeight.fr" class="mt-2 block text-lg font-semibold text-primary">tournament@topeight.fr</a>
+          </div>
+        </div>
+        <div class="fade-up rounded-[3rem] border border-white/60 bg-white/90 p-10 shadow-card backdrop-glass">
+          <div class="grid gap-8 md:grid-cols-[1.2fr,1fr]">
+            <div class="space-y-4">
+              <h3 class="text-2xl font-semibold text-midnight">Lieu de l'événement</h3>
+              <p class="text-slate-600">
+                NEOMA Business School – Campus de Rouen<br />1 Rue du Maréchal Juin, 76130 Mont-Saint-Aignan
+              </p>
+              <p class="text-sm text-slate-500">
+                Navettes depuis la gare de Rouen disponibles tout au long du week-end. Plan d'accès détaillé envoyé après inscription.
+              </p>
+            </div>
+            <div class="rounded-3xl border border-primary/20 bg-primary/10 p-6 text-primary">
+              <h4 class="text-lg font-semibold">Réseaux sociaux</h4>
+              <ul class="mt-4 space-y-2 text-primary/80">
+                <li><a class="transition hover:text-primary" href="https://www.instagram.com/topeight" target="_blank" rel="noopener">Instagram @topeight</a></li>
+                <li><a class="transition hover:text-primary" href="https://www.linkedin.com/company/top-eight" target="_blank" rel="noopener">LinkedIn Top Eight</a></li>
+                <li><a class="transition hover:text-primary" href="https://www.facebook.com/TopEight" target="_blank" rel="noopener">Facebook Top Eight</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-    document.querySelectorAll('#mobile-menu .nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (!mobileMenu.classList.contains('hidden')) {
-          toggleMobileMenu();
+    <footer class="border-t border-white/50 bg-white/80 py-10 text-center text-sm text-slate-500 backdrop-glass">
+      © <span id="year"></span> Association Top Eight – NEOMA Business School. Tous droits réservés.
+    </footer>
+
+    <div class="fixed bottom-6 right-6 hidden rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-primary-dark md:inline-flex">
+      <a href="mailto:contact@topeight.fr" class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M21 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8m18 0V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2m18 0-9 6-9-6" />
+        </svg>
+        contact@topeight.fr
+      </a>
+    </div>
+
+    <script>
+      const formationObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
         }
+      );
+
+      document.querySelectorAll('.fade-up').forEach((section) => {
+        formationObserver.observe(section);
       });
-    });
 
-    // Gestion du mode sombre avec localStorage
-    const darkToggle = document.getElementById('dark-toggle');
-    const darkToggleMobile = document.getElementById('dark-toggle-mobile');
-    const root = document.documentElement;
+      const navToggle = document.getElementById('nav-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const navLinks = document.getElementById('nav-links');
+      const navIconOpen = document.getElementById('nav-icon-open');
+      const navIconClose = document.getElementById('nav-icon-close');
 
-    const applyTheme = (theme) => {
-      if (theme === 'dark') {
-        root.classList.add('dark');
-      } else {
-        root.classList.remove('dark');
-      }
-      localStorage.setItem('theme', theme);
-      updateToggleLabels(theme);
-    };
+      const toggleMenu = () => {
+        mobileMenu.classList.toggle('hidden');
+        navIconOpen.classList.toggle('hidden');
+        navIconClose.classList.toggle('hidden');
+      };
 
-    const updateToggleLabels = (theme) => {
-      const label = theme === 'dark' ? 'Mode clair' : 'Mode sombre';
-      if (darkToggle) darkToggle.textContent = label;
-      if (darkToggleMobile) darkToggleMobile.textContent = label;
-    };
+      navToggle?.addEventListener('click', toggleMenu);
 
-    const storedTheme = localStorage.getItem('theme');
-    if (storedTheme) {
-      applyTheme(storedTheme);
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      applyTheme('dark');
-    } else {
-      applyTheme('light');
-    }
-
-    [darkToggle, darkToggleMobile].forEach((toggle) => {
-      if (toggle) {
-        toggle.addEventListener('click', () => {
-          const newTheme = root.classList.contains('dark') ? 'light' : 'dark';
-          applyTheme(newTheme);
-        });
-      }
-    });
-
-    // Animation au scroll
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target);
+      document.querySelectorAll('#mobile-menu .nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (!mobileMenu.classList.contains('hidden')) {
+            toggleMenu();
           }
         });
-      },
-      {
-        threshold: 0.1,
-      }
-    );
+      });
 
-    document.querySelectorAll('.fade-up').forEach((element) => {
-      observer.observe(element);
-    });
-
-    // Animation des liens de navigation
-    document.querySelectorAll('.nav-link').forEach((link) => {
-      link.classList.add('text-slate-600', 'transition', 'hover:text-primary', 'dark:text-slate-300', 'dark:hover:text-accent');
-    });
-
-    // Mise à jour responsive du menu principal
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        navLinks?.classList.remove('hidden');
-        if (!mobileMenu.classList.contains('hidden')) {
-          toggleMobileMenu();
+      const updateYear = () => {
+        const yearEl = document.getElementById('year');
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
         }
-      } else {
-        navLinks?.classList.add('hidden');
-      }
-    };
+      };
+      updateYear();
 
-    window.addEventListener('resize', handleResize);
-    handleResize();
-  </script>
-</body>
+      const nav = document.getElementById('navbar');
+      const handleScroll = () => {
+        if (window.scrollY > 20) {
+          nav?.classList.add('shadow-xl');
+        } else {
+          nav?.classList.remove('shadow-xl');
+        }
+      };
+      window.addEventListener('scroll', handleScroll);
+      handleScroll();
+
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        link.classList.add('text-slate-600', 'transition', 'hover:text-primary');
+      });
+    </script>
+  </body>
 </html>
